@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <title>About Us - Soyko Agro Foods</title>
+    <style>
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: darkgreen;
+            padding: 1rem;
+            position: fixed;
+            width: 100%;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .header-scrolled {
+            padding: 0.5rem 1rem;
+            background-color: rgba(74, 124, 89, 0.95);
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-img {
+    height: 60px;
+    width: auto;
+    vertical-align: middle;
+    margin-right: 5px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-item {
+            margin-left: 30px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            position: relative;
+            padding: 5px 0;
+            transition: color 0.3s ease;
+        }
+
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background-color: #f9a826;
+            bottom: 0;
+            left: 0;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: white;
+        }
+
+ .about-section {
+  padding: 80px 0;
+  background: white;
+  overflow: hidden;
+}
+
+.about-content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start; /* Align to the top */
+  justify-content: space-between;
+  gap: 40px;
+  margin-bottom: 60px;
+  animation: fadeInUp 3s ease-out;
+}
+
+.about-text {
+  flex: 2;
+  width: 100%; /* Adjust width for better flow */
+}
+
+.soyko-paragraph {
+  display: flex;
+  align-items: flex-start; /* Align items to the top */
+  margin-bottom: 30px;
+}
+
+.paragraph-content {
+  flex: 2;
+  padding-right: 20px;
+}
+
+.paragraph-image {
+  flex: 1;
+  max-width: 200px; /* Adjust image size as needed */
+}
+
+.paragraph-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+  transition: transform 0.5s ease;
+  animation: imageEaseInOut 4s ease-in-out infinite alternate;
+}
+
+.paragraph-image:hover img {
+  transform: scale(1.03);
+}
+
+.about-image {
+  display: none; /* Hide the original about-image section */
+}
+
+/* Keyframe Animation for Images */
+@keyframes imageEaseInOut {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .soyko-paragraph {
+    flex-direction: column; /* Stack on smaller screens */
+  }
+
+  .paragraph-content {
+    padding-right: 0;
+  }
+
+  .paragraph-image {
+    max-width: 100%; /* Full width on small screens */
+    margin-top: 15px; /* Add space between text and image */
+  }
+}
+
+h1 {
+  color: #2e7d32;
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+h1::after {
+  content: '';
+  display: block;
+  width: 70px;
+  height: 3px;
+  background-color: #2e7d32;
+  margin-top: 10px;
+}
+
+.about-text p {
+  margin-bottom: 20px;
+  font-size: 1.1rem;
+}
+
+/* Mobile responsive layout */
+@media screen and (max-width: 768px) {
+  .about-content {
+    flex-direction: column; /* Force text to appear before image */
+    flex-wrap: nowrap; /* Prevent wrapping */
+  }
+  
+  .about-text, .about-image {
+    width: 100%; /* Full width on mobile */
+  }
+  
+  h1 {
+    font-size: 2rem; /* Slightly smaller heading on mobile */
+  }
+  
+  .about-text p {
+    font-size: 1rem; /* Slightly smaller text on mobile */
+  }
+  
+  /* Adjust animation to be less dramatic on mobile */
+  .about-image {
+    animation: floatImage 8s ease-in-out infinite;
+    animation-duration: 4s; /* Shorter animation on mobile */
+  }
+}
+
+        h1 {
+            color: #2e7d32;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        h1::after {
+            content: '';
+            display: block;
+            width: 70px;
+            height: 3px;
+            background-color: #2e7d32;
+            margin-top: 10px;
+        }
+        
+        .about-text p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+        
+        /* Stats Section */
+        .stats {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 20px;
+            margin: 40px 0;
+        }
+        
+        .stat-item {
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: fadeInUp 1s ease-out;
+            animation-fill-mode: both;
+        }
+        
+        .stat-item:nth-child(1) { animation-delay: 0.2s; }
+        .stat-item:nth-child(2) { animation-delay: 0.4s; }
+        .stat-item:nth-child(3) { animation-delay: 0.6s; }
+        
+        .stat-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #2e7d32;
+            margin-bottom: 10px;
+        }
+        
+        /* Team Section Styles */
+        .team-section {
+            padding: 80px 0;
+            background-color: #ffffff;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-header h2 {
+            color: #2e7d32;
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+        }
+        
+        .section-header p {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .team-member {
+            background-color: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        
+        .team-member:nth-child(1) { animation-delay: 0.2s; }
+        .team-member:nth-child(2) { animation-delay: 0.4s; }
+        .team-member:nth-child(3) { animation-delay: 0.6s; }
+        .team-member:nth-child(4) { animation-delay: 0.8s; }
+        
+        .team-member:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .member-image {
+            width: 100%;
+            height: 0;
+            padding-bottom: 100%; /* 1:1 Aspect Ratio */
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .member-image img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .team-member:hover .member-image img {
+            transform: scale(1.1);
+        }
+        
+        .member-info {
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .member-name {
+            font-size: 1.4rem;
+            color: #2e7d32;
+            margin-bottom: 5px;
+        }
+        
+        .member-role {
+            color: #666;
+            font-size: 1rem;
+            margin-bottom: 15px;
+        }
+        
+        .member-bio {
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .social-link {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #555;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .social-link:hover {
+            background-color: #2e7d32;
+            color: white;
+        }
+
+        /* Footer Styles */
+        footer {
+            background-color: #003300;
+            color: white;
+            padding: 3rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+        
+.footer-logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 2px;
+            background-color: #fff;
+            margin-top: 8px;
+            opacity: 0.6;
+        }
+
+        .footer-description {
+            color: #bbb;
+            line-height: 1.6;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #e0e0e0;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #fff;
+            text-decoration: underline;
+        }
+
+        .contact-info p {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .contact-icon {
+            margin-right: 10px;
+            min-width: 20px;
+        }
+
+        .newsletter-form {
+            display: flex;
+            margin-top: 15px;
+        }
+
+        .newsletter-input {
+            flex-grow: 1;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px 0 0 4px;
+            font-size: 0.9rem;
+        }
+
+        .newsletter-btn {
+            background-color: #fff;
+            color: #2e7d32;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .newsletter-btn:hover {
+            background-color: #f0f0f0;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid #444;
+            text-align: center;
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        .footer-social {
+  display: flex;
+  gap: 15px;
+  margin-top: 15px;
+  justify-content: center; /* Center the icons horizontally */
+}
+
+.footer-social a { /* Select the anchor tags directly */
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  font-size: 20px; /* Adjust icon size as needed */
+}
+
+.footer-social a:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-3px);
+}
+
+/* Optional: Add specific color overrides for social icons */
+.footer-social a.fa-facebook-f:hover {
+  background-color: rgba(59, 89, 152, 0.5); /* Facebook blue with transparency */
+}
+
+.footer-social a.fa-twitter:hover {
+  background-color: rgba(29, 161, 242, 0.5); /* Twitter blue with transparency */
+}
+
+.footer-social a.fa-linkedin-in:hover {
+  background-color: rgba(0, 119, 181, 0.5); /* LinkedIn blue with transparency */
+}
+
+.footer-social a.fa-instagram:hover {
+  background: linear-gradient(45deg, rgba(240, 148, 51, 0.5) 0%, rgba(230, 104, 60, 0.5) 25%, rgba(220, 39, 67, 0.5) 50%, rgba(204, 35, 102, 0.5) 75%, rgba(188, 24, 136, 0.5)); /* Instagram gradient with transparency */
+}
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes floatImage {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .header-container {
+                padding: 10px 20px;
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            .nav-menu {
+                position: absolute;
+                flex-direction: column;
+                background-color: #4a7c59;
+                width: 100%;
+                top: 70px;
+                left: 0;
+                padding: 20px;
+                box-shadow: 0 10px 10px rgba(0,0,0,0.1);
+                transform: translateY(-200%);
+                transition: transform 0.3s ease;
+                z-index: 100;
+                align-items: center;
+            }
+            .nav-menu.active {
+                transform: translateY(0);
+            }
+
+            .nav-item {
+                margin: 10px 0;
+            }
+
+            .about-content {
+                flex-direction: column-reverse;
+                gap: 30px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .about-text p {
+                font-size: 1rem;
+            }
+            
+            .stats {
+                flex-direction: column;
+            }
+            
+            .about-section, .team-section {
+                padding: 50px 0;
+            }
+            
+            .section-header h2 {
+                font-size: 1.8rem;
+            }
+            
+            .team-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .team-grid {
+                grid-template-columns: 1fr;
+                max-width: 320px;
+                margin: 0 auto;
+            }
+            
+            .stats {
+                gap: 15px;
+            }
+            
+            .stat-number {
+                font-size: 2rem;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .newsletter-input {
+                border-radius: 4px;
+                margin-bottom: 10px;
+            }
+
+            .newsletter-btn {
+                border-radius: 4px;
+                width: 100%;
+            }
+        }
+.soyko-about {
+  max-width: 800px;
+  margin: 50px auto;
+  padding: 20px;
+  text-align: center;
+}
+
+.soyko-about h1 {
+  font-size: 32px;
+  color: #003300;
+  margin-bottom: 30px;
+  animation: fadeIn 1s ease-out;
+}
+
+.soyko-paragraph {
+  margin-bottom: 40px;
+  text-align: left;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: slideUp 0.8s ease-out forwards;
+}
+
+.soyko-paragraph h2 {
+  font-size: 24px;
+  color: #003300;
+  margin-bottom: 15px;
+}
+
+.soyko-paragraph p {
+  font-size: 16px;
+  color: black;
+  line-height: 1.6;
+}
+
+/* Keyframe Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.impact-section {
+    padding: 70px 0;
+    background-color: yellow;
+}
+
+.impact-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section-heading {
+    font-size: 32px;
+    margin-bottom: 50px;
+    position: relative;
+    padding-bottom: 15px;
+    color: #333;
+    text-align: center;
+}
+
+.section-heading:after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background-color: darkgreen;
+}
+
+.impact-cards {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.impact-card {
+    flex: 1;
+    min-width: 300px;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.impact-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+
+.card-content {
+    padding: 30px;
+    flex-grow: 1;
+}
+
+.impact-card h3 {
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: darkgreen;
+    position: relative;
+    padding-bottom: 15px;
+}
+
+.impact-card h3:after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 40px;
+    height: 3px;
+    background-color: darkgreen;
+}
+
+.impact-list {
+    list-style: none;
+    padding: 0;
+}
+
+.impact-list li {
+    margin-bottom: 15px;
+    font-size: 16px;
+    line-height: 1.6;
+    padding-left: 25px;
+    position: relative;
+}
+
+.impact-list li:before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: darkgreen;
+    font-size: 20px;
+    line-height: 1;
+}
+
+.impact-highlight {
+    font-weight: 700;
+    color: darkgreen;
+}
+
+.learn-more-btn {
+    display: block;
+    text-align: center;
+    background-color: darkgreen;
+    color: white;
+    text-decoration: none;
+    padding: 15px 0;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: background-color 0.3s ease;
+}
+
+.learn-more-btn:hover {
+    background-color: #d35400;
+}
+
+/* Animation classes */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+[data-aos="fade-up"] {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+[data-aos="fade-up"].aos-animate {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Add delay between card animations */
+[data-aos-delay="100"] {
+    transition-delay: 0.1s;
+}
+
+[data-aos-delay="300"] {
+    transition-delay: 0.3s;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .impact-cards {
+        flex-direction: column;
+    }
+    
+    .impact-card {
+        margin-bottom: 30px;
+    }
+    
+    .section-heading {
+        font-size: 28px;
+    }
+}
+
+    </style>
+</head>
+<body>
+    <header id="header">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <img src="images/soyko logo.jpeg" alt="Soyko Agro Foods" class="logo-img"> Soyko Agro Foods
+            </a>
+            
+            <button class="mobile-toggle">☰</button>
+            
+            <ul class="nav-menu">
+                <li class="nav-item"><a class='nav-link' href='/'>Home</a></li>
+                <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+                <li class="nav-item"><a class='nav-link' href='/#products'>Products</a></li>
+                <li class="nav-item"><a href="#impact-section" class="nav-link">Impacts</a></li>
+                <li class="nav-item"><a class='nav-link' href='/#contact'>Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- About Us Section -->
+    <section class="about-section">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h1>About Soyko Agro Foods</h1>
+                    <div class="soyko-paragraph">
+                    <div class="paragraph-content">
+    <h2>Our Story</h2>
+    <p>Founded by Jerone, Gloria, Lennox and Modestar through the KIC Agritech challenge in 2024 out of the passion for addressing malnutrition, Soyko has been at the forefront of addressing the pressing health impacts of malnutrition. We go beyond creating flour; we are fostering healthier lifestyles and leveraging community engagement and sustainable farming practices. Our products are designed with a commitment to inclusivity, sustainability, and excellence, ensuring that every bite contributes to better health and brighter futures.</p>
+  </div>
+  <div class="paragraph-image">
+            <img src="images/team.jpeg" alt="Soyko Agro Foods Team">
+          </div>
+        </div>
+
+  <div class="soyko-paragraph">
+  <div class="paragraph-content">
+    <h2>Our Mission</h2>
+    <p>Our mission is to combat malnutrition sustainably by providing nutritious food options made from locally sourced grains and tubers.</p>
+  </div>
+  <div class="paragraph-image">
+        <img src="images/s.jpg" alt="Soyko Product">
+        </div>
+        </div>
+
+  <div class="soyko-paragraph">
+  <div class="paragraph-content">
+    <h2>Our Vision</h2>
+    <p>Our Vision is to create a sustainable, community-driven network that promotes food security across rural Africa.</p>
+  </div>
+  <div class="paragraph-image">
+            <img src="images/kids.jpg" alt="Children benefiting">
+          </div>
+        </div>
+
+  <div class="soyko-paragraph">
+  <div class="paragraph-content">
+    <h2>Our Approach</h2>
+    <p>Driven by a dedicated team of visionaries, Soyko Agro Foods is actively engaging in market research and product innovation. By tapping into local resources and leveraging agricultural best practices, we aim to create more value-added products that transform lives, especially in underserved communities. Together, let’s build a healthier, hunger-free world—one wholesome meal at a time.</p>
+  </div>
+<div class="paragraph-image">
+            <img src="images/soy.jpg" alt="Soyko Agro Foods">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+              </div>
+                <div class="about-image">
+                    <img src="images/team.jpeg" alt="Soyko Agro Foods Team">
+                    <img src="images/s.jpg" alt="Soyko Product">
+                    <img src="images/kids.jpg" alt="Children benefiting">
+
+                </div>
+            </div>
+
+
+           <section id="impact-section" class="impact-section">
+        <div class="impact-container">
+            <h2 class="section-heading">Our Impact</h2>
+        
+        <div class="impact-cards">
+            <!-- Circular Economy Card -->
+            <div class="impact-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="card-content">
+                    <h3>Circular Economy Model</h3>
+                    <ul class="impact-list">
+                        <li>
+                            <span class="impact-highlight"></span> 
+                            Minimizing food waste by using every part of the produce.
+                        </li>
+                        <li>
+                            <span class="impact-highlight"></span> 
+                            Educating communities on sustainable farming practices.
+                        </li>
+                        <li>
+                            <span class="impact-highlight"></span> 
+                            Using food by-products for animal feed and compost.
+                        </li>
+                    </ul>
+                </div>
+                <a class='learn-more-btn' href='/circular'>Learn More</a>
+            </div>
+            
+            <!-- Social Impact Card -->
+            <div class="impact-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="card-content">
+                    <h3>Social Impact</h3>
+                    <ul class="impact-list">
+                        <li>2% of Our Profit Helps Register NHIS for Children in Rural Communities.</li>
+                        <li>Partnered with Glorious Impact Philanthropy for health insurance renewals.</li>
+                        <li>Over 28 new NHIS registrations and 48 renewals completed.</li>
+                    </ul>
+                </div>
+                <a class='learn-more-btn' href='/social'>Learn More</a>
+            </div>
+        </div>
+    </div>
+</section>
+    
+    <!-- Team Section -->
+    <section class="team-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Meet Our Team</h2>
+                <p>Our diverse team of experts is united by a shared passion for combating malnutrition and enhancing a safe, healthy and nutritious food products. Together, we can make nutritious, affordable, and sustainable food solutions accessible to all.</p>
+            </div>
+            
+            <div class="team-grid">
+                <!-- Team Member 1 -->
+                <div class="team-member">
+                    <div class="member-image">
+                        <img src="images/Gloria.jpeg" alt="Gloria Bless Dzogbenuyie">
+                    </div>
+                    <div class="member-info">
+                        <h3 class="member-name">Gloria Bless Dzogbenuyie</h3>
+                        <div class="member-role">CFO. Finance</div>
+                        <div class="social-links">
+                            <a href="https://www.linkedin.com/in/gloria-dzogbenyuie/" class="social-link">in</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Team Member 2 -->
+                <div class="team-member">
+                    <div class="member-image">
+                        <img src="images/Jerone.jpeg" alt="Jerone Agyapong">
+                    </div>
+                    <div class="member-info">
+                        <h3 class="member-name">Jerone Agyapong</h3>
+                        <div class="member-role">CEO. Operation and Cordination</div>
+                        <div class="social-links">
+                            <a href="https://www.linkedin.com/in/jerone-opoku-agyapong-81687a213/" class="social-link">in</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Team Member 3 -->
+                <div class="team-member">
+                    <div class="member-image">
+                        <img src="images/Lennox.jpeg" alt="Lennox Owusu Afriyie">
+                    </div>
+                    <div class="member-info">
+                        <h3 class="member-name">Lennox Owusu Afriyie</h3>
+                        <div class="member-role">CMO. Marketing and Branding</div>
+                        <div class="social-links">
+                            <a href="https://www.linkedin.com/in/lennox-owusu-afriyie-55bb9a210/" class="social-link">in</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Team Member 4 -->
+                <div class="team-member">
+                    <div class="member-image">
+                        <img src="images/Modestar.jpeg" alt="Modestar Abena Afeadie">
+                    </div>
+                    <div class="member-info">
+                        <h3 class="member-name">Modestar Abena Afeadie</h3>
+                        <div class="member-role">BDO. Partnership and Sales</div>
+                        <div class="social-links">
+                            <a href="https://www.linkedin.com/in/lennox-owusu-afriyie-55bb9a210/" class="social-link">in</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+        <footer id="contact">
+    <div class="footer-content">
+        <div class="footer-info">
+            <div class="footer-logo">
+                <img src="images/soyko logo.jpeg" alt="Soyko Agro Foods" class="logo-img">
+                <span>Soyko Agro Foods</span>
+            </div>
+            <p class="footer-description">The Healthy Choice.</p>
+        </div>
+                
+                <div class="footer-links">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <div class="contact-info">
+                        <p><span class="contact-icon">📍</span> Cape Coast</p>
+                        <p><span class="contact-icon">📞</span> (233) 553502047</p>
+                        <p><span class="contact-icon">✉️</span> soykoagrofoods@gmail.com</p>
+                    </div>
+                    <div class="footer-social">
+    <a href="https://web.facebook.com/p/Soyko-Agro-Foods-61568258289688/?_rdc=1&_rdr" class="footer-social-link">
+        <i class="fab fa-facebook-f"></i>
+    </a>
+    <a href="https://x.com/soykofoods/status/1889024550932811948" class="footer-social-link">
+        <i class="fab fa-twitter"></i>
+    </a>
+    <a href="https://gh.linkedin.com/company/soyko-agro-foods" class="footer-social-link">
+        <i class="fab fa-linkedin-in"></i>
+    </a>
+    <a href="#" class="footer-social-link">
+        <i class="fab fa-instagram"></i>
+    </a>
+</div>
+                
+                <div class="footer-column">
+                    <h3>Newsletter</h3>
+                    <p>Stay updated with the latest in sustainable farming. Subscribe to our newsletter.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your email address" class="newsletter-input" required>
+                        <button type="submit" class="newsletter-btn">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+        <p>&copy; 2025 Soyko Agro Foods. All rights reserved.</p>
+    </div>
+</footer>
+    
+    <script>
+        // Mobile menu toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileToggle = document.querySelector('.mobile-toggle');
+            const navMenu = document.querySelector('.nav-menu');
+            
+            mobileToggle.addEventListener('click', function() {
+                navMenu.classList.toggle('active');
+                mobileToggle.textContent = navMenu.classList.contains('active') ? '✕' : '☰';
+            });
+            
+            // Intersection Observer for animation on scroll
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animationPlayState = 'running';
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            
+            // Observe all team members and stat items
+            document.querySelectorAll('.team-member, .stat-item').forEach(item => {
+                item.style.animationPlayState = 'paused';
+                observer.observe(item);
+            });
+            
+            // Counter animation for stat numbers
+            function animateValue(obj, start, end, duration) {
+                let startTimestamp = null;
+                const step = (timestamp) => {
+                    if (!startTimestamp) startTimestamp = timestamp;
+                    const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                    obj.innerHTML = Math.floor(progress * (end - start) + start);
+                    if (progress < 1) {
+                        window.requestAnimationFrame(step);
+                    } else {
+                        obj.innerHTML = end + (end.toString().includes('+') ? '' : '+');
+                    }
+                };
+                window.requestAnimationFrame(step);
+            }
+            
+            const statsObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const statNumber = entry.target.querySelector('.stat-number');
+                        const finalValue = parseInt(statNumber.innerText);
+                        animateValue(statNumber, 0, finalValue, 1500);
+                        statsObserver.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.5
+            });
+            
+            document.querySelectorAll('.stat-item').forEach(stat => {
+                statsObserver.observe(stat);
+            });
+        });
+document.addEventListener('DOMContentLoaded', function() {
+  const paragraphs = document.querySelectorAll('.soyko-paragraph');
+
+  function checkSlide() {
+    paragraphs.forEach(paragraph => {
+      const slideInAt = (window.scrollY + window.innerHeight) - paragraph.offsetHeight / 3;
+      const paragraphBottom = paragraph.offsetTop + paragraph.offsetHeight;
+      const isHalfShown = slideInAt > paragraph.offsetTop;
+      const isNotScrolledPast = window.scrollY < paragraphBottom;
+
+      if (isHalfShown && isNotScrolledPast) {
+        paragraph.style.animationPlayState = 'running';
+      } else {
+        //paragraph.style.animationPlayState = 'paused'; // Remove this line if you want to repeat the animation
+      }
+    });
+  }
+
+  window.addEventListener('scroll', checkSlide);
+  checkSlide(); // Trigger on page load
+});
+
+document.addEventListener('DOMContentLoaded', function() {
+    AOS.init();
+  });
+
+    </script>
+</body>
+</html>

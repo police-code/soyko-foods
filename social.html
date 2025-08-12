@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Circular Economy - Our Sustainable Approach</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4a7c59;
+            --secondary: #8fb996;
+            --accent: #f9a826;
+            --light: #f5f5f5;
+            --dark: #333333;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+        
+        header {
+            background-color: darkgreen;
+            padding: 1rem;
+            position: fixed;
+            width: 100%;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .header-scrolled {
+            padding: 0.5rem 1rem;
+            background-color: rgba(74, 124, 89, 0.95);
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-img {
+    height: 60px;
+    width: auto;
+    vertical-align: middle;
+    margin-right: 5px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        nav ul li a:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent);
+            transition: width 0.3s ease;
+        }
+        
+        nav ul li a:hover:after {
+            width: 100%;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        nav ul {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--primary);
+                flex-direction: column;
+                align-items: center;
+                padding: 1rem 0;
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.3s ease;
+                z-index: 10;
+            }
+            
+            nav ul.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            
+            nav ul li {
+                margin: 0.5rem 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+
+        .cta {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('/api/placeholder/1200/600') center/cover no-repeat;
+            color: white;
+            text-align: center;
+            padding: 5rem 2rem;
+        }
+        
+        .cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .cta p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .cta .btn {
+            background-color: darkgreen;
+            color: white;
+            font-size: 1.1rem;
+            padding: 1rem 2rem;
+        }
+
+/* Call to Action Banner */
+.cta-banner {
+  background-color: white;
+  color: black;
+  text-align: center;
+  padding: 0.5rem 0;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+  position: relative;
+  overflow: hidden;
+  margin-top: 10px;
+}
+
+.cta-banner::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: green;
+}
+
+.cta-banner h2 {
+  font-size: 1.6rem;
+  font-weight: 500;
+  margin: 0;
+  position: relative;
+}
+
+.cta-banner h2::before, .cta-banner h2::after {
+  content: '•';
+  color: green;
+  margin: 0 15px;
+  font-size: 1.2rem;
+  vertical-align: middle;
+}
+
+/* Hover effect */
+.cta-banner:hover {
+  background-color: #34495e; /* Slightly lighter on hover */
+}
+
+/* Hero Section Styles */
+        .hero-social {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            background-image: url('images/s.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero-social::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5); /* Overlay to improve text readability */
+            z-index: 1;
+        }
+
+        .hero-social-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 20px;
+            animation: fadeInUp 1.5s ease-out;
+        }
+
+        .hero-social-content h1 {
+            font-size: 3rem;
+            margin-top: 80px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero-social-content p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        /* Responsive Styles */
+        @media screen and (max-width: 768px) {
+            .hero-social-content h1 {
+                font-size: 2rem;
+            }
+
+            .hero-social-content p {
+                font-size: 1rem;
+            }
+        }
+
+        /* Keyframe Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 60px 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .social-impact-section {
+            padding: 80px 0;
+            background-color: #f9f9f9;
+        }
+
+        .social-impact-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .social-impact-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.5rem;
+            color: #4CAF50;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .social-impact-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .impact-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        .impact-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .impact-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+
+        .impact-card p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        .impact-stats {
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .impact-stats span {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #4CAF50;
+            display: block;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+footer {
+            background-color: #003300;
+            color: white;
+            padding: 3rem 2rem;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+        
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .footer-description {
+            color: #bbb;
+            line-height: 1.6;
+        }
+        
+        .footer-links h3,
+        .footer-contact h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-links h3:after,
+        .footer-contact h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--accent);
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links a {
+            color: #bbb;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+        
+        .footer-contact p {
+            color: #bbb;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .contact-icon {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+        
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid #444;
+            text-align: center;
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        .footer-social {
+            display: flex;
+            margin-top: 15px;
+        }
+
+        .footer-social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background-color: #444;
+            color: white;
+            margin-right: 10px;
+            transition: background-color 0.3s ease;
+        }
+
+        .footer-social-link:hover {
+            background-color: #4CAF50;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            margin-top: 20px;
+            border-top: 1px solid #444;
+            width: 100%;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from { 
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.1);
+                opacity: 0.7;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* Media Queries */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background-color: white;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+                padding: 20px;
+                z-index: 10;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                margin: 10px 0;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .process-steps {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .process-step {
+                margin-bottom: 40px;
+            }
+        }
+
+        .hero-social {
+            position: relative;
+            height: 400px;
+            background-color: darkgreen;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding-top: 70px;
+        }
+
+        .hero-social-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 2;
+            background-color: rgba(0, 0, 0, 0.4);
+            border-radius: 8px;
+        }
+
+        .hero-social::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-social h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-social p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        .social-impact-section {
+            padding: 80px 0;
+            background-color: white;
+        }
+
+        .social-impact-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .social-impact-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.5rem;
+            color: darkgreen;
+            animation: fadeInUp 5s ease-out;
+        }
+
+        .social-impact-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            color: black;
+        }
+
+
+    .impact-card {
+        background-color: white;
+        border-radius: 8px;
+        padding: 30px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        animation: fadeIn 1.2s ease-out;
+        transition: transform 0.3s ease;
+        text-align: center;
+        color: #333;
+        position: relative;
+        overflow: hidden;
+    }
+.impact-card img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Cover the card area */
+            opacity: 0.3; /* Adjust image opacity */
+            transition: opacity 0.3s ease;
+            z-index: 0; /* Place images behind text */
+            animation: imageFadeIn 1.5s ease-out;
+        }
+
+        .impact-card:hover img {
+            opacity: 0.5; /* Increase opacity on hover */
+        }
+
+        .impact-card > * {
+            position: relative;
+            z-index: 1; /* Place text and icons in front of images */
+        }
+@keyframes imageFadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 0.3;
+            }
+        }
+    .impact-card h3 {
+        font-size: 1.8rem;
+        margin-bottom: 20px;
+        color: #2e7d32; /* Darker green for headings */
+    }
+
+    .impact-card p {
+        font-size: 1.1rem;
+        line-height: 1.6;
+        color: #444; /* Slightly lighter dark text for paragraphs */
+    }
+
+    .impact-stats span {
+        font-size: 2rem;
+        font-weight: bold;
+        color: #1b5e20; /* Darker green for stats */
+        display: block;
+    }
+
+    .impact-icon {
+        font-size: 3rem;
+        color: #388e3c; /* Green for icons */
+        margin-bottom: 20px;
+    }
+
+        </style>
+        </head>
+<body>
+    <header id="header">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <img src="images/soyko logo.jpeg" alt="Soyko Agro Foods" class="logo-img"> Soyko Agro Foods
+            </a>
+            <button class="mobile-menu-btn">☰</button>
+            <nav>
+                <ul id="nav-menu">
+                    <li><a href='/#home'>Home</a></li>
+                    <li><a href='/#products'>Products</a></li>
+                    <li><a href='/#features'>Features</a></li>
+                    <li><a href="about us.html">About Us</a></li>
+                    <li><a href="about us.html#impact-section">Impact</a></li>
+                    <li><a href='/#contact'>Contact</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                </ul>
+            </nav>
+        </div>
+        <!-- Call to Action Banner -->
+  <div class="cta-banner">
+    <h2>Nourishing Lives, One Meal at a Time</h2>
+  </div>
+    </header>
+    <!-- Hero Section -->
+    <section class="hero-social">
+        <div class="hero-social-content">
+            <h1>Making a Difference</h1>
+            <p>Our commitment to social responsibility drives us to create positive change in rural communities.</p>
+        </div>
+    </section>
+    <section class="social-impact-section">
+        <div class="social-impact-container">
+            <h2 class="social-impact-title">Our Social Impact</h2>
+
+            <div class="social-impact-content">
+                <div class="impact-card">
+                    <img src="images/kids.jpg" alt="Child Health">
+                    <h3>Supporting Child Health</h3>
+                    <p>We dedicate 2% of our profits to register children in rural communities with the National Health Insurance Scheme (NHIS), ensuring they have access to essential healthcare.</p>
+                </div>
+
+                <div class="impact-card">
+                    <img src="images/col.jpg" alt="Child Health">
+                    <h3>Partnership for Renewals</h3>
+                    <p>In collaboration with Glorious Impact Philanthropy, we are actively renewing health insurance for children, maintaining their access to healthcare services.</p>
+                </div>
+
+                <div class="impact-card">
+                    <img src="images/colab.jpg" alt="Child Health">
+                  <h3>Community Empowerment</h3>
+                  <p>Beyond health insurance, we are committed to empowering rural communities through educational programs on nutrition and sustainable living, fostering long-term well-being.</p>
+                </div>
+
+                <div class="impact-card">
+                    <img src="images/partner.jpg" alt="Child Health">
+                  <h3>Sustainable Farming Initiatives</h3>
+                  <p>By partnering with local farmers and promoting sustainable farming practices, we are ensuring a stable source of nutritious food while protecting our environment.</p>
+                </div>
+
+                 <div class="impact-card">
+                    <img src="images/educate.jpg" alt="Child Health">
+                  <h3>Educational Workshops</h3>
+                  <p>We conduct regular workshops on food processing and preservation to equip community members with skills that enhance food security and economic opportunities.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+
+    <footer id="contact">
+    <div class="footer-content">
+        <div class="footer-info">
+            <div class="footer-logo">
+                <img src="images/soyko logo.jpeg" alt="Soyko Agro Foods" class="logo-img">
+                <span>Soyko Agro Foods</span>
+            </div>
+            <p class="footer-description">The Healthy Choice.</p>
+        </div>
+        
+        <div class="footer-links">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#partners">Partners</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+        
+        <div class="footer-contact">
+            <h3>Contact Us</h3>
+            <p><span class="contact-icon">📍</span> Cape Coast</p>
+            <p><span class="contact-icon">📞</span> (233) 553502047</p>
+            <p><span class="contact-icon">✉️</span> soykoagrofoods@gmail.com</p>
+        </div>
+    </div>
+
+    <div class="footer-social">
+    <a href="https://web.facebook.com/p/Soyko-Agro-Foods-61568258289688/?_rdc=1&_rdr" class="footer-social-link">
+        <i class="fab fa-facebook-f"></i>
+    </a>
+    <a href="https://x.com/soykofoods/status/1889024550932811948" class="footer-social-link">
+        <i class="fab fa-twitter"></i>
+    </a>
+    <a href="https://gh.linkedin.com/company/soyko-agro-foods" class="footer-social-link">
+        <i class="fab fa-linkedin-in"></i>
+    </a>
+    <a href="#" class="footer-social-link">
+        <i class="fab fa-instagram"></i>
+    </a>
+</div>
+
+                <div class="footer-bottom">
+        <p>&copy; 2025 Soyko Agro Foods. All rights reserved.</p>
+    </div>
+</footer>
+
+<script>
+// Mobile Menu Toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navMenu = document.getElementById('nav-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        // Scroll Header Effect
+        const header = document.getElementById('header');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('header-scrolled');
+            } else {
+                header.classList.remove('header-scrolled');
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1 // Trigger when 10% of the element is visible
+            });
+
+            // Observe title and impact cards
+            const title = document.querySelector('.social-impact-title');
+            const cards = document.querySelectorAll('.impact-card');
+
+            observer.observe(title);
+            cards.forEach(card => observer.observe(card));
+        });
+    </script>
+</body>
+</html>

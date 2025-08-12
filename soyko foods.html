@@ -1,0 +1,1599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta name="google-site-verification" content="iEwy9CHWzGBOa3GU4twkJxqbankejLKwQscTcpeIr9Q" />
+    <title>Soyko Agro Foods</title>
+    <style>
+        :root {
+            --primary: #4a7c59;
+            --secondary: #8fb996;
+            --accent: #f9a826;
+            --light: #f5f5f5;
+            --dark: #333333;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+        
+        header {
+            background-color: darkgreen;
+            padding: 1rem;
+            position: fixed;
+            width: 100%;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .header-scrolled {
+            padding: 0.5rem 1rem;
+            background-color: rgba(74, 124, 89, 0.95);
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-img {
+    height: 60px;
+    width: auto;
+    vertical-align: middle;
+    margin-right: 5px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        nav ul li a:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent);
+            transition: width 0.3s ease;
+        }
+        
+        nav ul li a:hover:after {
+            width: 100%;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.1)), url('/api/placeholder/1200/800') center/cover no-repeat;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+    .hero-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            color: black;
+            position: relative;
+            z-index: 2;
+            background-color: rgba(255, 255, 255, 0.4); /* Semi-transparent white background */
+    border-radius: 8px; /* Optional: rounded corners */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Optional: subtle shadow */
+        }
+        
+        .overlay-container {
+  background-color: rgba(255, 255, 255, 0.9); /* Adjust opacity here */
+  padding: 40px;
+  margin-top: -50px; /* Creates overlap with hero section */
+  transition: opacity 0.3s ease-in-out;
+  opacity: 0;
+}
+
+.overlay-visible {
+  opacity: 1;
+}
+
+      /* Base styling for all screen sizes */
+.bg-slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    animation: slideFromRight 20s infinite;
+}
+
+.bg-slide:nth-child(1) {
+    background-image: url('images/setup.jpg');
+    animation-delay: 0s;
+}
+
+.bg-slide:nth-child(2) {
+    background-image: url('images/eat.jpeg');
+    animation-delay: 5s;
+}
+
+.bg-slide:nth-child(3) {
+    background-image: url('images/customer.jpeg');
+    animation-delay: 10s;
+}
+
+.bg-slide:nth-child(4) {
+    background-image: url('images/team.jpeg');
+    animation-delay: 15s;
+}
+
+/* Responsive adjustments for mobile devices */
+@media (max-width: 768px) {
+    .bg-slide {
+        background-position: 50% 50%; /* Center the image */
+    }
+    
+    /* Adjust specific images if needed */
+    .bg-slide:nth-child(1) {
+        background-position: 30% center; /* Adjust horizontal position if needed */
+    }
+    
+    .bg-slide:nth-child(2) {
+        background-position: center 30%; /* Adjust vertical position if needed */
+    }
+    
+    /* Slow down the animation slightly for better viewing on mobile */
+    @keyframes slideFromRight {
+        0% {
+            transform: translateX(100%);
+            opacity: 0;
+        }
+        8% { /* Extended transition time */
+            transform: translateX(0);
+            opacity: 1;
+        }
+        22% { /* Extended display time */
+            transform: translateX(0);
+            opacity: 1;
+        }
+        30% {
+            transform: translateX(-100%);
+            opacity: 0;
+        }
+        100% {
+            transform: translateX(-100%);
+            opacity: 0;
+        }
+    }
+}
+
+/* For very small screens */
+@media (max-width: 480px) {
+    /* Option 1: Use smaller, mobile-optimized versions of images */
+    .bg-slide:nth-child(1) {
+        background-image: url('images/setup-mobile.jpg'); /* Create mobile versions if possible */
+    }
+    
+    .bg-slide:nth-child(2) {
+        background-image: url('images/eat-mobile.jpeg');
+    }
+    
+    .bg-slide:nth-child(3) {
+        background-image: url('images/customer-mobile.jpeg');
+    }
+    
+    .bg-slide:nth-child(4) {
+        background-image: url('images/team-mobile.jpeg');
+    }
+    
+    /* Option 2: If you don't have mobile versions, adjust the background-size */
+    .bg-slide {
+        background-size: 150% auto; /* Zoom in slightly to show important parts */
+    }
+}
+
+@keyframes slideFromRight {
+    0% {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    5% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    20% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    25% {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+    100% {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+}
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s forwards;
+            animation-delay: 0.5s;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 2rem;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s forwards;
+            animation-delay: 0.7s;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            background-color: darkgreen;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s forwards;
+            animation-delay: 0.9s;
+        }
+        
+        .btn:hover {
+            background-color: #e89b1f;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        
+        .section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background-color: var(--accent);
+        }
+        
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .product-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .product-card.animate {
+            animation: fadeInUp 0.8s forwards;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        
+        .product-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s ease;
+        }
+        
+        .product-card:hover .product-img img {
+            transform: scale(1.1);
+        }
+        
+        .product-content {
+            padding: 1.5rem;
+        }
+        
+        .product-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+        
+        .product-desc {
+            margin-bottom: 1rem;
+            color: #666;
+        }
+        
+        /* Container styling */
+#what-we-offer {
+    width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.image-container {
+    width: 100%;
+    max-width: 1200px; /* Set a max-width for larger screens */
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    animation: fadeIn 1.2s ease-in-out;
+}
+
+/* Image styling */
+.full-page-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    transform-origin: center;
+    animation: scaleIn 1.5s ease-out;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        transform: scale(0.95);
+    }
+    to {
+        transform: scale(1);
+    }
+}
+
+/* Media queries for responsive design */
+@media (max-width: 768px) {
+    #what-we-offer {
+        padding: 10px;
+    }
+    
+    .image-container {
+        border-radius: 6px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+}
+
+@media (max-width: 480px) {
+    #what-we-offer {
+        padding: 8px;
+    }
+    
+    .image-container {
+        border-radius: 4px;
+    }
+}
+ /* Optional - load a smaller version on mobile devices */
+@media (max-width: 480px) {
+    .full-page-image {
+        content: url('images/why-choose-soyko-mobile.jpeg');
+    }
+}
+        .partners {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .partner-container {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+        
+        .partner-slide {
+            min-width: 100%;
+            padding: 0 1rem;
+        }
+        
+        .partner-card {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .partner-text {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            color: #555;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        
+        .partner-author {
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .partner-role {
+            font-size: 0.9rem;
+            color: #777;
+        }
+        
+        .partner-nav {
+            display: flex;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+        
+        .partner-dot {
+            width: 12px;
+            height: 12px;
+            background-color: #ddd;
+            border-radius: 50%;
+            margin: 0 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .partner-dot.active {
+            background-color: var(--accent);
+            transform: scale(1.2);
+        }
+        
+        .cta {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('/api/placeholder/1200/600') center/cover no-repeat;
+            color: white;
+            text-align: center;
+            padding: 5rem 2rem;
+        }
+        
+        .cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .cta p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .cta .btn {
+            background-color: darkgreen;
+            color: white;
+            font-size: 1.1rem;
+            padding: 1rem 2rem;
+        }
+
+/* Call to Action Banner */
+.cta-banner {
+  background-color: white;
+  color: black;
+  text-align: center;
+  padding: 0.5rem 0;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+  position: relative;
+  overflow: hidden;
+  margin-top: 10px;
+}
+
+.cta-banner::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: green;
+}
+
+.cta-banner h2 {
+  font-size: 1.6rem;
+  font-weight: 500;
+  margin: 0;
+  position: relative;
+}
+
+.cta-banner h2::before, .cta-banner h2::after {
+  content: '•';
+  color: green;
+  margin: 0 15px;
+  font-size: 1.2rem;
+  vertical-align: middle;
+}
+
+/* Hover effect */
+.cta-banner:hover {
+  background-color: #34495e; /* Slightly lighter on hover */
+}
+      .footer-social {
+  display: flex;
+  gap: 15px;
+  margin-top: 15px;
+  justify-content: center; /* Center the icons horizontally */
+}
+
+.footer-social a { /* Select the anchor tags directly */
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  font-size: 20px; /* Adjust icon size as needed */
+}
+
+.footer-social a:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-3px);
+}
+
+/* Optional: Add specific color overrides for social icons */
+.footer-social a.fa-facebook-f:hover {
+  background-color: rgba(59, 89, 152, 0.5); /* Facebook blue with transparency */
+}
+
+.footer-social a.fa-twitter:hover {
+  background-color: rgba(29, 161, 242, 0.5); /* Twitter blue with transparency */
+}
+
+.footer-social a.fa-linkedin-in:hover {
+  background-color: rgba(0, 119, 181, 0.5); /* LinkedIn blue with transparency */
+}
+
+.footer-social a.fa-instagram:hover {
+  background: linear-gradient(45deg, rgba(240, 148, 51, 0.5) 0%, rgba(230, 104, 60, 0.5) 25%, rgba(220, 39, 67, 0.5) 50%, rgba(204, 35, 102, 0.5) 75%, rgba(188, 24, 136, 0.5)); /* Instagram gradient with transparency */
+}
+        
+        footer {
+            background-color: #003300;
+            color: white;
+            padding: 3rem 2rem;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+        
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .footer-description {
+            color: #bbb;
+            line-height: 1.6;
+        }
+        
+        .footer-links h3,
+        .footer-contact h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-links h3:after,
+        .footer-contact h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--accent);
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links a {
+            color: #bbb;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+        
+        .footer-contact p {
+            color: #bbb;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .contact-icon {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+        
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid #444;
+            text-align: center;
+            color: #999;
+            font-size: 0.9rem;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Floating elements animation */
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .nav-container {
+                padding: 0 1rem;
+            }
+            
+            nav ul {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--primary);
+                flex-direction: column;
+                align-items: center;
+                padding: 1rem 0;
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.3s ease;
+                z-index: 10;
+            }
+            
+            nav ul.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            
+            nav ul li {
+                margin: 0.5rem 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .section {
+                padding: 3rem 1rem;
+            }
+            
+            .feature-item {
+                padding: 1.5rem 1rem;
+            }
+            
+            .cta h2 {
+                font-size: 2rem;
+            }
+        }
+
+        /* ===== REVEAL ANIMATIONS ===== */
+.reveal-element {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s cubic-bezier(0.5, 0, 0, 1), 
+                transform 0.8s cubic-bezier(0.5, 0, 0, 1);
+}
+
+.reveal-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reveal-title {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal-title.reveal-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ===== PRODUCT CARD ENHANCEMENTS ===== */
+.product-card {
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+                box-shadow 0.4s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-15px) scale(1.03);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+}
+
+.product-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(74, 124, 89, 0.1), rgba(255, 255, 255, 0));
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+}
+
+.product-card:hover::after {
+    opacity: 1;
+}
+
+.product-img {
+    position: relative;
+    overflow: hidden;
+}
+
+.product-img::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.3) 100%);
+    transform: skewX(-25deg);
+    transition: 0.75s all ease;
+    z-index: 1;
+}
+
+.product-card:hover .product-img::before {
+    left: 100%;
+}
+
+/* Quick Highlights Section */
+.highlights-heading {
+  text-align: center;
+  margin: 0 0 25px 0;
+  font-size: 28px;
+  color: White;
+  font-weight: 600;
+  position: relative;
+  padding-bottom: 15px;
+}
+
+.highlights-heading:after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background-color: white;
+}
+
+.highlights-container {
+  background-color: #003300;
+  padding: 30px 0;
+  border-bottom: 1px solid #eaeaea;
+  position: relative;
+  overflow: hidden;
+  margin-top: 50px;
+}
+/* Background elements (coconut & potato) */
+.highlights-container::before,
+.highlights-container::after {
+  content: '';
+  position: absolute;
+  opacity: 0.45; /* Subtle opacity */
+  pointer-events: none; /* Prevent interaction */
+}
+.highlights-container::before {
+  background-image: url('images/potato icon.jpg');
+  background-size: 100px; /* Adjust size */
+  width: 100px;
+  height: 100px;
+  top: 10%;
+  left: 5%;
+  transform: rotate(20deg);
+  animation: floatCoconut 6s ease-in-out infinite alternate;
+}
+
+.highlights-container::after {
+  background-image: url('images/coconut.png');
+  background-size: 80px; /* Adjust size */
+  width: 80px;
+  height: 80px;
+  bottom: 10%;
+  right: 5%;
+  transform: rotate(-30deg);
+  animation: floatPotato 7s ease-in-out infinite alternate;
+}
+
+.highlights-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 0 20px;
+}
+
+.highlight-item {
+  display: flex;
+  align-items: center;
+  width: 22%;
+  min-width: 220px;
+  margin: 10px 0;
+  transition: transform 0.8s ease, box-shadow 0.3s ease, opacity 0.8s ease; /* Add opacity transition */
+  opacity: 0; /* Initially hidden */
+  transform: translateY(30px); /* Initially moved down */
+}
+
+.highlight-item.appear {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.highlight-icon {
+  background-color: #e67e22;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 15px;
+  color: white;
+  font-size: 20px;
+  overflow: hidden; /* Crucial for clipping the image to the circle */
+}
+
+/* New CSS to adjust image icons */
+.highlight-icon img {
+  max-width: 100%; /* Make the image fill the container */
+  max-height: 100%; /* Make the image fill the container */
+  object-fit: contain; /* Maintain aspect ratio and fit inside */
+}
+
+.highlight-text h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  color: white;
+}
+
+.highlight-text p {
+  margin: 5px 0 0;
+  font-size: 16px;
+  color: white;
+}
+
+/* Keyframe Animations */
+@keyframes floatCoconut {
+  0% {
+    transform: translate(0, 0) rotate(20deg);
+  }
+  100% {
+    transform: translate(10px, -10px) rotate(25deg);
+  }
+}
+
+@keyframes floatPotato {
+  0% {
+    transform: translate(0, 0) rotate(-30deg);
+  }
+  100% {
+    transform: translate(-10px, 10px) rotate(-25deg);
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+  .highlight-item {
+    width: 48%;
+  }
+}
+
+@media (max-width: 576px) {
+  .highlight-item {
+    width: 100%;
+    margin: 15px 0;
+  }
+
+  .highlights-wrapper {
+    flex-direction: column;
+  }
+}
+
+/* ===== FLOATING ANIMATION ===== */
+.float-element {
+    animation: floating 6s ease-in-out infinite;
+}
+
+@keyframes floating {
+    0% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-8px) scale(1.02); }
+    100% { transform: translateY(0) scale(1); }
+}
+
+/* ===== BUTTON PULSE ANIMATION ===== */
+.btn-pulse {
+    animation: btnPulse 0.8s ease-in-out;
+}
+
+@keyframes btnPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* ===== HERO CONTENT ANIMATION ===== */
+.hero-content {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+.partner-logo {
+    width: 150px;    /* Set exact width */
+    height: 100px;   /* Set exact height */
+    object-fit: contain; /* Maintains aspect ratio within dimensions */
+}
+
+.hero-content.hero-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ===== PARALLAX EFFECT OPTIMIZATION ===== */
+.full-page-image {
+    transition: transform 0.3s ease-out;
+    will-change: transform;
+}
+
+/* ===== SCROLL PROGRESS BAR ===== */
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 4px;
+    background: var(--accent);
+    z-index: 1000;
+    width: 0%;
+    transition: width 0.1s ease;
+}
+
+/* ===== IMPROVE OVERLAY CONTAINER ===== */
+.overlay-container {
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    will-change: opacity, transform;
+}
+
+/* ===== ENHANCE SECTION TITLES ===== */
+.section-title {
+    position: relative;
+    overflow: hidden;
+}
+
+.section-title:before {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 3px;
+    bottom: -10px;
+    left: 50%;
+    background-color: var(--accent);
+    transition: width 0.8s ease, left 0.8s ease;
+    transform: translateX(-50%);
+    z-index: 1;
+}
+
+.section-title.reveal-visible:before {
+    width: 60px;
+}
+
+/* ===== SPOTLIGHT HOVER EFFECT FOR PRODUCT CARDS ===== */
+.product-card {
+    position: relative;
+}
+
+.product-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle 100px at var(--x, 50%) var(--y, 50%), 
+                rgba(255, 255, 255, 0.2), 
+                rgba(255, 255, 255, 0));
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+}
+
+.product-card:hover::before {
+    opacity: 1;
+}
+    </style>
+</head>
+<body>
+    <header id="header">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <img src="images/soyko logo.jpeg" alt="Soyko Agro Foods" class="logo-img"> Soyko Agro Foods
+            </a>
+            <button class="mobile-menu-btn">☰</button>
+            <nav>
+                <ul id="nav-menu">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="about us.html">About Us</a></li>
+                    <li><a href="Impact.html">Impact</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                </ul>
+            </nav>
+        </div>
+        <!-- Call to Action Banner -->
+  <div class="cta-banner">
+    <h2>Nourishing Lives, One Meal at a Time</h2>
+  </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-background">
+    </div>
+        <div class="hero-content">
+        <h1>Healthy, Sustainable, and Locally Sourced Nutrition.</h1>
+            <a href="#products" class="btn">Shop Now</a>
+        </div>
+    </section>
+
+    <!-- Quick Highlights Section -->
+<section class="highlights-container">
+    <h2 class="highlights-heading">Quick Highlights</h2>
+  <div class="highlights-wrapper">
+    <div class="highlight-item">
+      <div class="highlight-icon">
+        <img src="images/gluten-free.jpg" alt="Gluten-Free">
+      </div>
+      <div class="highlight-text">
+        <h3>100% Gluten-Free</h3>
+        <p>Products for everyone to enjoy</p>
+      </div>
+    </div>
+    
+    <div class="highlight-item">
+      <div class="highlight-icon">
+        <img src="images/locally-sourced.jpg" alt="locally-sourced">
+      </div>
+      <div class="highlight-text">
+        <h3>Locally Sourced</h3>
+        <p>Fresh local ingredients</p>
+      </div>
+    </div>
+    
+    <div class="highlight-item">
+      <div class="highlight-icon">
+        <img src="images/farmer.png" alt="Farmer">
+      </div>
+      <div class="highlight-text">
+        <h3>Rural Communities</h3>
+        <p>Supporting local farmers</p>
+      </div>
+    </div>
+    
+    <div class="highlight-item">
+      <div class="highlight-icon">
+        <img src="images/circular.jpg" alt="Circular">
+      </div>
+      <div class="highlight-text">
+        <h3>Circular Economy</h3>
+        <p>Sustainable practices</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+    <section id="products" class="section">
+        <div class="overlay-container">
+        <h2 class="section-title">Our Products</h2>
+        <div class="products">
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="images/display.jpg" alt="Nutribean Flour">
+                </div>
+                <div class="product-content">
+    <h3 class="product-title">Soyko Nutriblend Flour</h3>
+    <p class="product-desc">A nutritious blend of soybeans, fonio, sweet potatoes, and coconut, packed with essential nutrients. Ideal for porridge, waffles, pancakes, cakes, and pastries.</p>
+    <a href="https://wa.me/+233553502047?text=I'm%20interested%20in%20Glutenfree%20Flour" class="btn">Shop Now</a>
+</div>
+</div>
+            
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="images/potato.jpg" alt="Soyko Potato Flour">
+                </div>
+                <div class="product-content">
+    <h3 class="product-title">Soyko Potato Flour</h3>
+    <p class="product-desc">Fresh, locally sourced sweet potatoes, known for their rich nutrient profile. Perfect for baking, boiling, frying, or making chips and mashed potatoes..</p>
+    <a href="https://wa.me/+233553502047?text=I'm%20interested%20in%20Potato%20Flour" class="btn">Shop Now</a>
+</div>
+</div>
+            
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="images/soybean.jpg" alt="Soyko Soyabean Flour">
+                </div>
+                <div class="product-content">
+                    <h3 class="product-title">Soyko Soyabean Flour</h3>
+                    <p class="product-desc">100% pure soybean flour, offering a high-protein, gluten-free alternative for everyday cooking. Suitable for baking, porridge, thickening soups, and making nutritious meals.</p>
+                    <a href="https://wa.me/+233553502047?text=I'm%20interested%20in%20Soyabean%20Flour" class="btn">Shop Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="section features">
+    <section id="what-we-offer">
+        <div class="image-container">
+            <img src="images/why choose soyko.jpeg" alt="What We Offer" class="full-page-image">
+        </div>
+    </section>
+</section>
+            
+
+   <section id="partners" class="section partners">
+    <h2 class="section-title">We are not alone</h2>
+    <div class="partner-container" id="partner-slider">
+        <div class="partner-slide">
+            <div class="partner-card">
+                <img src="images/KIC-LOGO.png" alt="Kosmos Innovation Center" class="partner-logo">
+                <p class="partner-name">Kosmos Innovation Center</p>
+            </div>
+        </div>
+        
+        <div class="partner-slide">
+            <div class="partner-card">
+                <img src="images/mf.png" alt="Mastercard Foundation" class="partner-logo">
+                <p class="partner-name">Mastercard Foundation</p>
+            </div>
+        </div>
+        
+        <div class="partner-slide">
+            <div class="partner-card">
+                <img src="images/UCC.pNg" alt="University of Cape Coast" class="partner-logo">
+                <p class="partner-name">University of Cape Coast</p>
+            </div>
+        </div>
+    </div>
+    <div class="partner-nav" id="partner-dots">
+        <div class="partner-dot active" data-slide="0"></div>
+        <div class="partner-dot" data-slide="1"></div>
+        <div class="partner-dot" data-slide="2"></div>
+    </div>
+</section>
+
+    <section class="cta">
+        <div class="cta-content">
+            <h2>Looking for a nutritious, plant-based alternative to traditional flours?</h2>
+            <p>Soyko has got you covered.</p>
+            <a href="#contact" class="btn">Contact Us Today</a>
+        </div>
+    </section>
+
+   <footer id="contact">
+    <div class="footer-content">
+        <div class="footer-info">
+            <div class="footer-logo">
+                <img src="images/soyko logo.jpeg" alt="Soyko Agro Foods" class="logo-img">
+                <span>Soyko Agro Foods</span>
+            </div>
+            <p class="footer-description">The Healthy Choice.</p>
+        </div>
+        
+        <div class="footer-links">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#partners">Partners</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+        
+        <div class="footer-contact">
+            <h3>Contact Us</h3>
+            <p><span class="contact-icon">📍</span> Cape Coast</p>
+            <p><span class="contact-icon">📞</span> (233) 553502047</p>
+            <p><span class="contact-icon">✉️</span> soykoagrofoods@gmail.com</p>
+        </div>
+    </div>
+
+    <div class="footer-social">
+                        <a href="https://web.facebook.com/p/Soyko-Agro-Foods-61568258289688/?_rdc=1&_rdr" class="fab fa-facebook-f"></i></a>
+                        <a href="https://x.com/soykofoods/status/1889024550932811948" class="fab fa-twitter"></i></a>
+                        <a href="https://gh.linkedin.com/company/soyko-agro-foods" class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="fab fa-instagram"></i></a>
+                    </div>
+
+    <div class="footer-bottom">
+        <p>&copy; 2025 Soyko Agro Foods. All rights reserved.</p>
+    </div>
+</footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navMenu = document.getElementById('nav-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+        
+        // Scroll Header Effect
+        const header = document.getElementById('header');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('header-scrolled');
+            } else {
+                header.classList.remove('header-scrolled');
+            }
+        });
+        
+        // Partners Slider
+const partnerSlider = document.getElementById('partner-slider');
+const partnerDots = document.querySelectorAll('.partner-dot');
+let currentSlide = 0;
+
+partnerDots.forEach(dot => {
+    dot.addEventListener('click', () => {
+        const slideIndex = parseInt(dot.getAttribute('data-slide'));
+        goToSlide(slideIndex);
+    });
+});
+
+function goToSlide(index) {
+    partnerSlider.style.transform = `translateX(-${index * 100}%)`;
+    partnerDots.forEach((dot, i) => {
+        if (i === index) {
+            dot.classList.add('active');
+        } else {
+            dot.classList.remove('active');
+        }
+    });
+    currentSlide = index;
+}
+
+// Auto slide partners
+setInterval(() => {
+    currentSlide = (currentSlide + 1) % partnerDots.length;
+    goToSlide(currentSlide);
+}, 5000);
+        
+        // Animate product cards and feature items on scroll
+        const productCards = document.querySelectorAll('.product-card');
+        const featureItems = document.querySelectorAll('.feature-item');
+        
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+        
+        productCards.forEach(card => {
+            observer.observe(card);
+        });
+        
+        featureItems.forEach(item => {
+            observer.observe(item);
+        });
+        
+        document.addEventListener('DOMContentLoaded', function() {
+    const heroBackground = document.querySelector('.hero-background');
+    
+    // Array of image paths - replace with your actual image paths
+    const imagePaths = [
+        'images/setup.jpg',
+        'images/eat.jpg',
+        'images/customer.jpeg',
+        'images/soy.jpg',
+    ];
+    
+    // Create background slides
+    imagePaths.forEach(path => {
+        const slide = document.createElement('div');
+        slide.className = 'bg-slide';
+        slide.style.backgroundImage = `url('${path}')`;
+        heroBackground.appendChild(slide);
+    });
+});
+
+        // Smooth Scrolling for Navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 70,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    if (navMenu.classList.contains('active')) {
+                        navMenu.classList.remove('active');
+                    }
+                }
+            });
+        });
+
+        // Add to your existing scroll animation code
+const isMobile = window.innerWidth < 768;
+const animationSpeed = isMobile ? 150 : 300; // Faster animation on mobile
+
+        // Animation and Effects Enhancement
+document.addEventListener('DOMContentLoaded', function() {
+    // ===== REVEAL EFFECTS FOR PRODUCT SECTION =====
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('reveal-visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.15,
+        rootMargin: '0px 0px -50px 0px'
+    });
+
+    // Apply reveal effects to product cards with staggered delay
+    const productCards = document.querySelectorAll('.product-card');
+    productCards.forEach((card, index) => {
+        card.classList.add('reveal-element');
+        card.style.transitionDelay = `${index * 0.2}s`;
+        observer.observe(card);
+    });
+
+    // Our Products section reveal
+    const productsTitle = document.querySelector('#products .section-title');
+    if (productsTitle) {
+        productsTitle.classList.add('reveal-title');
+        observer.observe(productsTitle);
+    }
+
+    
+// ===== FLOATING ANIMATION FOR PRODUCT ELEMENTS =====
+    const productImages = document.querySelectorAll('.product-img img');
+    productImages.forEach((img, index) => {
+        img.classList.add('float-element');
+        // Offset the animation timing for each element
+        img.style.animationDelay = `${index * 0.7}s`;
+    });
+
+    // ===== SMOOTH REVEAL FOR OVERLAY CONTAINER =====
+    const overlayContainer = document.querySelector('.overlay-container');
+    if (overlayContainer) {
+        // Replace the existing scroll listener with a more performant one
+        window.addEventListener('scroll', () => {
+            const rect = overlayContainer.getBoundingClientRect();
+            const isVisible = rect.top < window.innerHeight && rect.bottom > 0;
+            
+            if (isVisible) {
+                const visibilityPercent = 1 - (rect.top / window.innerHeight);
+                if (visibilityPercent > 0 && visibilityPercent <= 1) {
+                    overlayContainer.style.opacity = visibilityPercent.toFixed(2);
+                    // Add a subtle transform effect
+                    overlayContainer.style.transform = `translateY(${Math.max(0, 20 - visibilityPercent * 20)}px)`;
+                }
+            }
+        });
+    }
+
+    // ===== BUTTON HOVER ANIMATIONS =====
+    const buttons = document.querySelectorAll('.btn');
+    buttons.forEach(btn => {
+        btn.addEventListener('mouseover', function() {
+            this.classList.add('btn-pulse');
+        });
+        
+        btn.addEventListener('mouseout', function() {
+            this.classList.remove('btn-pulse');
+        });
+    });
+
+    // ===== HERO CONTENT ENHANCED ANIMATIONS =====
+    const heroContent = document.querySelector('.hero-content');
+    if (heroContent) {
+        // Add a slight delay before starting animations
+        setTimeout(() => {
+            heroContent.classList.add('hero-visible');
+        }, 300);
+    }
+
+    // ===== SCROLL PROGRESS INDICATOR =====
+    // Create and append scroll progress bar
+    const progressBar = document.createElement('div');
+    progressBar.className = 'scroll-progress';
+    document.body.appendChild(progressBar);
+
+    // Update progress bar on scroll
+    window.addEventListener('scroll', () => {
+        const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const scrolled = (winScroll / height) * 100;
+        progressBar.style.width = scrolled + '%';
+    });
+});
+
+document.addEventListener('DOMContentLoaded', function() {
+  const highlightItems = document.querySelectorAll('.highlight-item');
+
+  function checkSlide() {
+    highlightItems.forEach(highlightItem => {
+      const slideInAt = (window.scrollY + window.innerHeight) - highlightItem.offsetHeight / 3; // Adjusted trigger point
+      const highlightItemBottom = highlightItem.offsetTop + highlightItem.offsetHeight;
+      const isHalfShown = slideInAt > highlightItem.offsetTop;
+      const isNotScrolledPast = window.scrollY < highlightItemBottom;
+
+      if (isHalfShown && isNotScrolledPast) {
+        highlightItem.classList.add('appear');
+      } else {
+      }
+    });
+  }
+
+  window.addEventListener('scroll', checkSlide);
+  checkSlide(); // Trigger on page load
+});
+    </script>
+</body>
+</html>

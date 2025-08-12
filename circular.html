@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Circular Economy - Our Sustainable Approach</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4a7c59;
+            --secondary: #8fb996;
+            --accent: #f9a826;
+            --light: #f5f5f5;
+            --dark: #333333;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+        
+        header {
+            background-color: darkgreen;
+            padding: 1rem;
+            position: fixed;
+            width: 100%;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .header-scrolled {
+            padding: 0.5rem 1rem;
+            background-color: rgba(74, 124, 89, 0.95);
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-img {
+    height: 60px;
+    width: auto;
+    vertical-align: middle;
+    margin-right: 5px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        nav ul li a:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent);
+            transition: width 0.3s ease;
+        }
+        
+        nav ul li a:hover:after {
+            width: 100%;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .cta {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('/api/placeholder/1200/600') center/cover no-repeat;
+            color: white;
+            text-align: center;
+            padding: 5rem 2rem;
+        }
+        
+        .cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .cta p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .cta .btn {
+            background-color: darkgreen;
+            color: white;
+            font-size: 1.1rem;
+            padding: 1rem 2rem;
+        }
+
+/* Call to Action Banner */
+.cta-banner {
+  background-color: white;
+  color: black;
+  text-align: center;
+  padding: 0.5rem 0;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+  position: relative;
+  overflow: hidden;
+  margin-top: 10px;
+}
+
+.cta-banner::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: green;
+}
+
+.cta-banner h2 {
+  font-size: 1.6rem;
+  font-weight: 500;
+  margin: 0;
+  position: relative;
+}
+
+.cta-banner h2::before, .cta-banner h2::after {
+  content: '•';
+  color: green;
+  margin: 0 15px;
+  font-size: 1.2rem;
+  vertical-align: middle;
+}
+
+/* Hover effect */
+.cta-banner:hover {
+  background-color: #34495e; /* Slightly lighter on hover */
+}
+
+/* Hero Section */
+        .hero {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            background-image: url('images/circular.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 2;
+            background-color: rgba(0, 0, 0, 0.4);
+            border-radius: 8px;
+            animation: fadeInUp 1.5s ease-out;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 60px 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2rem;
+            position: relative;
+            padding-bottom: 15px;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background-color: #4CAF50;
+        }
+
+        /* Circular Economy Models */
+        .circular-models {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .model-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            animation: fadeIn 1.2s ease-out;
+        }
+
+        .model-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .model-image {
+            height: 200px;
+            background-color: #eee; /* Placeholder for your image */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .model-content {
+            padding: 20px;
+        }
+
+        .model-title {
+            font-size: 1.4rem;
+            color: #4CAF50;
+            margin-bottom: 10px;
+        }
+
+        .model-description {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        /* Process Section */
+        .process-section {
+            background-color: #f1f8e9;
+            padding: 60px 0;
+        }
+
+        .process-steps {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .process-step {
+            flex: 0 0 300px;
+            margin: 20px;
+            text-align: center;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .step-icon {
+            width: 100px;
+            height: 100px;
+            line-height: 100px;
+            margin: 0 auto 20px;
+            background-color: #4CAF50;
+            border-radius: 50%;
+            color: white;
+            font-size: 2.5rem;
+            position: relative;
+        }
+
+        .step-icon::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            border-radius: 50%;
+            border: 2px solid #4CAF50;
+            animation: pulse 2s infinite;
+        }
+
+        .step-title {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .step-description {
+            color: #666;
+        }
+
+        /* Statistics Section */
+        .stats-section {
+            padding: 60px 0;
+            background-color: yellow;
+            color: black;
+        }
+
+        .stats-container {
+    display: grid; /* Use grid for card layout */
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* Responsive columns */
+    gap: 20px; /* Space between cards */
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+        .stat-item {
+    text-align: center;
+    padding: 30px 20px;
+    background-color: white; /* Slightly transparent white */
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease;
+    animation: fadeIn 1.2s ease-out;
+}
+
+.stat-item:hover {
+    transform: translateY(-5px); /* Lift on hover */
+}
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: darkgreen;
+        }
+
+        .stat-label {
+            font-size: 1.2rem;
+        }
+
+        /* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+footer {
+            background-color: #003300;
+            color: white;
+            padding: 3rem 2rem;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+        
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .footer-description {
+            color: #bbb;
+            line-height: 1.6;
+        }
+        
+        .footer-links h3,
+        .footer-contact h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-links h3:after,
+        .footer-contact h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--accent);
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links a {
+            color: #bbb;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+        
+        .footer-contact p {
+            color: #bbb;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .contact-icon {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+        
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid #444;
+            text-align: center;
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        .footer-social {
+            display: flex;
+            margin-top: 15px;
+        }
+
+        .footer-social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background-color: #444;
+            color: white;
+            margin-right: 10px;
+            transition: background-color 0.3s ease;
+        }
+
+        .footer-social-link:hover {
+            background-color: #4CAF50;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            margin-top: 20px;
+            border-top: 1px solid #444;
+            width: 100%;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from { 
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.1);
+                opacity: 0.7;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* Media Queries */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background-color: white;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+                padding: 20px;
+                z-index: 10;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                margin: 10px 0;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .process-steps {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .process-step {
+                margin-bottom: 40px;
+            }
+        }
+        </style>
+        </head>
+<body>
+    <header id="header">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <img src="images/soyko logo.jpeg" alt="Soyko Agro Foods" class="logo-img"> Soyko Agro Foods
+            </a>
+            <button class="mobile-menu-btn">☰</button>
+            <nav>
+                <ul id="nav-menu">
+                    <li><a href='/'>Home</a></li>
+                    <li><a href='/#products'>Products</a></li>
+                    <li><a href='/#features'>Features</a></li>
+                    <li><a href="about us.html">About Us</a></li>
+                    <li><a href="about us.html#impact-section">Impact</a></li>
+                    <li><a href='/#contact'>Contact</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                </ul>
+            </nav>
+        </div>
+        <!-- Call to Action Banner -->
+  <div class="cta-banner">
+    <h2>Nourishing Lives, One Meal at a Time</h2>
+  </div>
+    </header>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Our Circular Economy Model</h1>
+            <p>Creating sustainable systems that minimize waste, preserve resources, and build a better future for our communities.</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="main-content">
+        <div class="container">
+            <h2 class="section-title">Our Approach to Sustainability</h2>
+            
+            <div class="circular-models">
+                <div class="model-card">
+                    <div class="model-image">
+                        <!-- Add your image here -->
+                        <i class="fas fa-recycle fa-4x" style="color: #4CAF50;"></i>
+                    </div>
+                    <div class="model-content">
+                        <h3 class="model-title">Reduce</h3>
+                        <p class="model-description">Minimizing food waste by using every part of the produce. Our careful processing ensures minimal resource waste and maximum yield.</p>
+                    </div>
+                </div>
+                
+                <div class="model-card">
+                    <div class="model-image">
+                        <!-- Add your image here -->
+                        <i class="fas fa-seedling fa-4x" style="color: #4CAF50;"></i>
+                    </div>
+                    <div class="model-content">
+                        <h3 class="model-title">Prevent</h3>
+                        <p class="model-description">Educating communities on sustainable farming practices. We work directly with farmers to implement environmentally friendly methods.</p>
+                    </div>
+                </div>
+                
+                <div class="model-card">
+                    <div class="model-image">
+                        <!-- Add your image here -->
+                        <i class="fas fa-sync-alt fa-4x" style="color: #4CAF50;"></i>
+                    </div>
+                    <div class="model-content">
+                        <h3 class="model-title">Repurpose</h3>
+                        <p class="model-description">Using food by-products for animal feed and compost. Nothing goes to waste as we find value in every part of our production cycle.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process-section">
+        <div class="container">
+            <h2 class="section-title">Our Circular Process</h2>
+            
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="step-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3 class="step-title">Sustainable Sourcing</h3>
+                    <p class="step-description">Working with local farmers to source sustainably-grown coconuts and potatoes for our products.</p>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-icon">
+                        <i class="fas fa-industry"></i>
+                    </div>
+                    <h3 class="step-title">Efficient Processing</h3>
+                    <p class="step-description">Using innovative methods to process our ingredients with minimal waste and energy consumption.</p>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-icon">
+                        <i class="fas fa-box-open"></i>
+                    </div>
+                    <h3 class="step-title">Eco-Friendly Packaging</h3>
+                    <p class="step-description">Utilizing biodegradable and recyclable materials for all our product packaging.</p>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3 class="step-title">Community Engagement</h3>
+                    <p class="step-description">Empowering local communities through educational programs on sustainable practices.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <h2 class="section-title" style="color: Black;">Our Impact in Numbers</h2>
+            
+            <div class="stats-container">
+                <div class="stat-item">
+                    <div class="stat-number">98%</div>
+                    <div class="stat-label">Resource Utilization</div>
+                </div>
+                
+                <div class="stat-item">
+                    <div class="stat-number">25+</div>
+                    <div class="stat-label">Coconut and Potato Farmers Engaged</div>
+                </div>
+                
+                <div class="stat-item">
+                    <div class="stat-number">250+</div>
+                    <div class="stat-label">Customers Served</div>
+                </div>
+                
+                <div class="stat-item">
+                    <div class="stat-number">2</div>
+                    <div class="stat-label">Tons of Food Waste Prevented Monthly</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+    <div class="footer-content">
+        <div class="footer-info">
+            <div class="footer-logo">
+                <img src="images/soyko logo.jpeg" alt="Soyko Agro Foods" class="logo-img">
+                <span>Soyko Agro Foods</span>
+            </div>
+            <p class="footer-description">The Healthy Choice.</p>
+        </div>
+        
+        <div class="footer-links">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#partners">Partners</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+        
+        <div class="footer-contact">
+            <h3>Contact Us</h3>
+            <p><span class="contact-icon">📍</span> Cape Coast</p>
+            <p><span class="contact-icon">📞</span> (233) 553502047</p>
+            <p><span class="contact-icon">✉️</span> soykoagrofoods@gmail.com</p>
+        </div>
+    </div>
+
+    <div class="footer-social">
+    <a href="https://web.facebook.com/p/Soyko-Agro-Foods-61568258289688/?_rdc=1&_rdr" class="footer-social-link">
+        <i class="fab fa-facebook-f"></i>
+    </a>
+    <a href="https://x.com/soykofoods/status/1889024550932811948" class="footer-social-link">
+        <i class="fab fa-twitter"></i>
+    </a>
+    <a href="https://gh.linkedin.com/company/soyko-agro-foods" class="footer-social-link">
+        <i class="fab fa-linkedin-in"></i>
+    </a>
+    <a href="#" class="footer-social-link">
+        <i class="fab fa-instagram"></i>
+    </a>
+</div>
+
+                <div class="footer-bottom">
+        <p>&copy; 2025 Soyko Agro Foods. All rights reserved.</p>
+    </div>
+</footer>
